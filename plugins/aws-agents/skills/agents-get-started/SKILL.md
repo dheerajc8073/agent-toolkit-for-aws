@@ -250,7 +250,11 @@ The reference client code in `agents-connect` (Path A) shows the correct pattern
 agentcore dev
 ```
 
-This starts a local dev server. The developer can interact with their agent immediately.
+This starts a local dev server with an interactive terminal UI (requires a TTY). In non-interactive or headless terminals (e.g., CI, background processes, or agent subshells), `agentcore dev` fails with `Error: This command requires an interactive terminal` — pass `--logs` instead to stream server logs directly without a TTY:
+
+```bash
+agentcore dev --logs
+```
 
 **Port the dev server binds to** (important if you're scripting `curl` calls or testing from another process):
 

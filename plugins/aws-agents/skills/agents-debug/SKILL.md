@@ -370,6 +370,7 @@ Diagnose in this order:
 **Fix options:**
 
 - Pin the port explicitly: `agentcore dev --port 8080`
+- In non-interactive or headless terminals (no TTY), start with `agentcore dev --logs` (plain `agentcore dev` requires an interactive terminal)
 - Kill the process squatting on the default: `lsof -tiTCP:8080 -sTCP:LISTEN | xargs kill`
 - Update the hardcoded port in your test harness to read from the CLI output or from an env var
 
